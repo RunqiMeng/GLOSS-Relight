@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "description": "Aligned source clips and first-frame lighting references for GLOSS-Relight inference examples.",
+  "benchmark_url": "https://huggingface.co/datasets/Rachelle5018/GLOSS-Relight-Benchmark",
+  "cases": [
+    {
+      "key": "beach",
+      "case_id": "010461",
+      "title": "Beach portrait",
+      "category": "human",
+      "source": "examples/cases/beach/source.mp4",
+      "reference_image": "examples/cases/beach/reference.png",
+      "reference_frame_index": 0,
+      "source_start_frame": 0,
+      "video": {
+        "width": 832,
+        "height": 480,
+        "frames": 81,
+        "fps": "27/1",
+        "codec": "h264",
+        "duration": 3.0
+      },
+      "sample_id": "pexel2_idv2v:person_sunlight/pexels_7147182_1920x1080_hd",
+      "benchmark_membership": "paired_benchmark_300",
+      "benchmark_lighting_prompt": "Relight the scene with cool diffuse blue-hour lighting, with minimal shadows. Preserve the original scene and motion.",
+      "lighting_attributes": {
+        "style": "blue_hour",
+        "direction": null,
+        "color": "cool-blue",
+        "shadow_hardness": "minimal",
+        "exposure_ev": null,
+        "weather": null
+      },
+      "default_template": "blue_hour",
+      "suggested_templates": [
+        "blue_hour",
+        "golden_hour",
+        "overcast",
+        "left_golden_hour",
+        "right_blue_hour"
+      ],
+      "provenance": {
+        "provider": "pexels",
+        "original_video_id": "7147182"
+      },
+      "sha256": {
+        "source": "af3d2d593e293b36ac630621c991c3c15e9df9c85165a0340179e514edd553b3",
+        "reference": "27f85cd6090533105186ea1b3e449fe157f1da3eda65edc2c0122b5a06186955",
+        "paired_target_video": "7c5a573771c4e4b9e8af22bdcc23f53f4de1c9be81edc16a1ecb59c55a4a13bc"
+      }
+    },
+    {
+      "key": "garage",
+      "case_id": "010539",
+      "title": "Parking garage portrait",
+      "category": "human",
+      "source": "examples/cases/garage/source.mp4",
+      "reference_image": "examples/cases/garage/reference.png",
+      "reference_frame_index": 0,
+      "source_start_frame": 0,
+      "video": {
+        "width": 832,
+        "height": 480,
+        "frames": 81,
+        "fps": "27/1",
+        "codec": "h264",
+        "duration": 3.0
+      },
+      "sample_id": "pexel_segments_relighting_legacy:person_street_light/7645461_hd_1366x720_002/r1280x720_f81_kf0_idv2v_relight",
+      "benchmark_membership": "additional_demo_not_in_paired_300",
+      "benchmark_lighting_prompt": "Modify the lighting to overcast light — soft light from above, neutral-cool tones restoring realistic skin texture with even illumination and no harsh shadows. Keep the relighting temporally consistent across all video frames, with stable light direction, intensity, and color temperature, and avoid flicker.",
+      "lighting_attributes": {
+        "style": "overcast"
+      },
+      "default_template": "overcast",
+      "suggested_templates": [
+        "overcast",
+        "left_golden_hour",
+        "right_golden_hour",
+        "left_blue_hour",
+        "up_blue_hour"
+      ],
+      "provenance": {
+        "provider": "pexels",
+        "original_video_id": "7645461"
+      },
+      "sha256": {
+        "source": "49477b57f5843e2d35022f8db3941adcf7228995007e74f94cbb5f2c1a02bb5e",
+        "reference": "98b02ccd2c976debca725dea95c6567c7ba5b8c857d6796c86b383e03cef54a6",
+        "paired_target_video": "2a439ef74eddd5753e840b18eaf5e0a208da234bb6c1a6f611a1c5fff7ae4052"
+      }
+    },
+    {
+      "key": "dog",
+      "case_id": "010843",
+      "title": "Dog portrait",
+      "category": "animal",
+      "source": "examples/cases/dog/source.mp4",
+      "reference_image": "examples/cases/dog/reference.png",
+      "reference_frame_index": 0,
+      "source_start_frame": 0,
+      "video": {
+        "width": 832,
+        "height": 480,
+        "frames": 81,
+        "fps": "27/1",
+        "codec": "h264",
+        "duration": 3.0
+      },
+      "sample_id": "pixabay_people_animals_idv2v_v5_calibrated:pixabay/animal_dog/pixabay_127627_1280x720_small/environment/02_environment_2_cool_blue_hour",
+      "benchmark_membership": "paired_benchmark_300",
+      "benchmark_lighting_prompt": "Relight the scene with cool blue-hour lighting, with shadow hardness 0.18. Preserve the original scene and motion.",
+      "lighting_attributes": {
+        "style": "blue_hour",
+        "direction": null,
+        "color": "cool",
+        "shadow_hardness": 0.18,
+        "exposure_ev": null,
+        "weather": null
+      },
+      "default_template": "blue_hour",
+      "suggested_templates": [
+        "blue_hour",
+        "golden_hour",
+        "overcast",
+        "right_golden_hour"
+      ],
+      "provenance": {
+        "provider": "pixabay",
+        "original_video_id": "127627"
+      },
+      "sha256": {
+        "source": "87957fc5e1334529965018f65e79c2675f37cc38978ce71d0344fcbc036118da",
+        "reference": "f9925caeb19b8ec2737f34c626eb4e25d6a3cc3a618ce1b8c86c6a5b073434ea",
+        "paired_target_video": "13750e22284e49d063de630db687bfd1c68c53c0f53c39eaf672412ce5cd9c9d"
+      }
+    },
+    {
+      "key": "landscape",
+      "case_id": "010444",
+      "title": "River landscape",
+      "category": "landscape_scene",
+      "source": "examples/cases/landscape/source.mp4",
+      "reference_image": "examples/cases/landscape/reference.png",
+      "reference_frame_index": 0,
+      "source_start_frame": 0,
+      "video": {
+        "width": 832,
+        "height": 480,
+        "frames": 81,
+        "fps": "27/1",
+        "codec": "h264",
+        "duration": 3.0
+      },
+      "sample_id": "city_landscape_idv2v:pexels/river/pexels_river_9713951_3840x2160/03_atmospheric_relighting",
+      "benchmark_membership": "paired_benchmark_300",
+      "benchmark_lighting_prompt": "Relight the scene with warm diffuse afternoon lighting, with minimal shadows, reduced exposure by 0.5 EV and overcast atmospheric conditions. Preserve the original scene and motion.",
+      "lighting_attributes": {
+        "style": "afternoon",
+        "direction": "diffuse",
+        "color": "warm",
+        "shadow_hardness": "minimal",
+        "exposure_ev": -0.5,
+        "weather": "overcast"
+      },
+      "default_template": "overcast",
+      "suggested_templates": [
+        "overcast",
+        "golden_hour",
+        "blue_hour",
+        "moonlit_night"
+      ],
+      "provenance": {
+        "provider": "pexels",
+        "original_video_id": "9713951"
+      },
+      "sha256": {
+        "source": "44a39b1403b8831678c58b47613753706dcc7de99e7ede1a4f7a5ac7279e49c5",
+        "reference": "203f9e7669a3870ad16d79c016c1ff2e12743c187bfedcde38c0aa8462076c24",
+        "paired_target_video": "eaa1e682441112f6307983b9551b64b61914f96364927b0167eef3492b9ec168"
+      }
+    }
+  ]
+}

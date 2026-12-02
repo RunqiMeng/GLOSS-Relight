@@ -15,75 +15,7 @@ result/
 *.log
 .env
 .hf_token
-# ==============================
-# Python Cache
-# ==============================
-__pycache__/
-*.pyc
-*.pyo
-.pytest_cache/
-*.egg-info/
 
-# ==============================
-# Virtual Environment
-# ==============================
-.venv/
-venv/
-env/
-
-# ==============================
-# Model Weights
-# ==============================
-*.pt
-*.pth
-*.ckpt
-*.safetensors
-*.onnx
-*.bin
-checkpoints/
-pretrained_models/
-
-# ==============================
-# Training Datasets
-# ==============================
-/data/
-/datasets/
-/training_data/
-
-# ==============================
-# Experiment Outputs
-# ==============================
-/outputs/
-/results/
-/logs/
-/wandb/
-/runs/
-/tensorboard/
-*.log
-
-# ==============================
-# Credentials and Private Config
-# ==============================
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-secrets.yaml
-credentials.json
-
-# ==============================
-# IDE and System Files
-# ==============================
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# ==============================
-# Temporary Files
-# ==============================
-*.tmp
-*.bak
-*.swp
-.cache/
+# Bundled demonstration and example inputs
+!assets/demo/*.mp4
+!examples/cases/*/source.mp4

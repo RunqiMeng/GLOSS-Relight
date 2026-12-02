@@ -1,0 +1,14 @@
+{
+  "video": {
+    "width": 4096,
+    "height": 2150,
+    "frames": 1818,
+    "fps": "30/1",
+    "codec": "h264",
+    "duration": 60.603991
+  },
+  "sha256": "6727ee422ee5ff484ac731f1b5fb0a9f848099c1c28e60f2a18825470b62d596",
+  "bytes": 10019106,
+  "poster_timestamp_seconds": 7.27247892,
+  "source": "Author-supplied interactive demonstration"
+}

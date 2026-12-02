@@ -1,40 +1,70 @@
+<div align="center">
+
 # GLOSS-Relight
 
-Geometry-conditioned, one-step video relighting with a frozen Wan2.1-T2V-1.3B
-backbone, an eight-channel GeAR-Buffer, a motion-conditioned temporal adapter,
-and optional source-guided stabilization. This is the standalone inference
-release of the trained 10,000-step A4 model, not a training repository.
+**Geometry-anchored, single-step video relighting with controllable lighting and temporal stabilization**
 
-## Quick start
+[![Model weights](https://img.shields.io/badge/Hugging%20Face-Model-FFD21E?logo=huggingface)](https://huggingface.co/Rachelle5018/GLOSS-Relight)
+[![Benchmark](https://img.shields.io/badge/Hugging%20Face-Benchmark-FFD21E?logo=huggingface)](https://huggingface.co/datasets/Rachelle5018/GLOSS-Relight-Benchmark)
+[![Demo](https://img.shields.io/badge/Video-Interactive%20Demo-8250DF)](assets/demo/interactive_demo.mp4)
 
-Requirements: Linux, a CUDA-capable NVIDIA GPU, Python 3.11, Git, and
-FFmpeg/ffprobe on PATH. The verified environment uses PyTorch 2.6.0,
-torchvision 0.21.0 and CUDA 11.8-compatible wheels. GPU memory requirements
-depend on clip resolution and length; the smoke test was run on an H100 80GB.
+[**Demo**](#interactive-demo) · [**Quick Start**](#quick-start) · [**Method**](#method) · [**Lighting Control**](#lighting-control) · [**Benchmarks**](#benchmarks)
+
+<img src="assets/figures/overview.png" alt="GLOSS-Relight overview: text-controlled relighting, user study, and model inference time" width="100%">
+
+</div>
+
+GLOSS-Relight changes the lighting direction and atmosphere of a source video while preserving its scene and motion. It combines a geometry-anchored relative lighting representation (GeAR-Buffer), a single-step Wan-based generator, and source-guided temporal stabilization (SS).
+
+- **Controllable lighting:** text and structured lighting recipes, or an aligned relit first-frame reference.
+- **Geometry-anchored conditioning:** normals, relative depth, RGB log gain, and diffuse response form an eight-channel GeAR-Buffer.
+- **Efficient generation:** a single velocity prediction in the Wan latent space, with optional training-free temporal stabilization and detail restoration.
+
+This release contains the standalone inference implementation and the trained 10,000-step checkpoint is distributed separately. The inference-time comparison in the overview figure measures model inference only, not end-to-end geometry estimation and post-processing.
+
+## Interactive Demo
+
+<div align="center">
+
+<a href="assets/demo/interactive_demo.mp4">
+  <img src="assets/demo/poster.jpg" alt="GLOSS-Relight interactive demo video" width="90%">
+</a>
+
+[**▶ Watch the interactive demo (MP4)**](assets/demo/interactive_demo.mp4)
+
+</div>
+
+The video illustrates lighting control on real source clips. Click the poster or video link to open the complete demonstration.
+
+## Quick Start
+
+### 1. Installation
+
+Requirements: Linux, a CUDA-capable NVIDIA GPU, Python 3.11, Git, and FFmpeg/ffprobe on PATH. The verified environment uses PyTorch 2.6.0, torchvision 0.21.0 and CUDA 11.8-compatible wheels. The 81-frame smoke test was run on an NVIDIA H100 (80 GB); memory requirements depend on the clip resolution and length.
 
 ```bash
+git clone https://github.com/RunqiMeng/GLOSS-Relight.git
+cd GLOSS-Relight
+
 python -m venv .venv
 source .venv/bin/activate
+python -m pip install --upgrade pip
 pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu118
 pip install -r requirements.txt
 ```
 
-### 1. Model assets (once)
+### 2. Download weights and model assets
 
-The trained GLOSS checkpoint (`model.safetensors`, approximately 674 MiB)
-is distributed separately from GitHub. It contains the trained LoRA and adapter,
-not the full Wan backbone. Obtain the matching file from the model release;
-see the SHA-256 in `configs/model.json`. Place it next to `inference.py`,
-or specify its location below. The installer obtains and verifies the
-[official Wan2.1 weights](https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B)
-and the first-frame DSINE and Depth Anything V2 Small assets (Internet required).
-Allow roughly 20 GB for model assets, plus output and cache space.
+The trained checkpoint is hosted on [Hugging Face](https://huggingface.co/Rachelle5018/GLOSS-Relight). Download the GLOSS checkpoint, the official Wan2.1-T2V-1.3B backbone, and the automatic first-frame geometry estimators using:
 
 ```bash
-python setup_assets.py
+python setup_assets.py --checkpoint-repo Rachelle5018/GLOSS-Relight --with-postprocess
 ```
 
-If the trained file and base assets are already available, supply their paths:
+The script also prepares RAFT-Large weights for optional SS. Omit `--with-postprocess` if only raw inference is needed. The checkpoint (`model.safetensors`, approximately 674 MiB) contains the trained LoRA and adapter, not the full Wan backbone. Asset checksums are verified against the release configuration. Allow roughly 20 GB for model assets, plus output and cache space. If the Hugging Face repository requires authentication, log in with your own account before running setup.
+
+<details>
+<summary>Already have the model assets?</summary>
 
 ```bash
 export GLOSS_CHECKPOINT=/path/to/model.safetensors
@@ -43,135 +73,164 @@ export GLOSS_GEOMETRY_ROOT=/path/to/geometry_assets
 python setup_assets.py --check-only
 ```
 
-You may also use `python setup_assets.py --checkpoint-repo OWNER/MODEL_REPO`
-after the checkpoint has been uploaded to a Hugging Face model repository.
-The actual repository link will be provided by the model publisher.
-Add `--with-postprocess` during setup to download RAFT-Large weights.
+The geometry models are DSINE and Depth Anything V2 Small. They can also be installed individually with `python -m scripts.setup_geometry_assets`.
 
-### 2. Relight a video
+</details>
 
-```bash
-python inference.py --source input.mp4 --prompt "Relight the scene with blue hour lighting. Preserve the original scene and motion." --output ./result --save-gbuffer
-```
+### 3. Run the bundled examples
 
-The automatic geometry path estimates Normal and relative Depth on the
-selected first Source frame only. The default output is a raw relit video.
-Use `--postprocess` for the source-guided Temporal RGB + SS refinement.
-Use a fresh output directory for each run.
+Four aligned source clips and relit first-frame references are included. All use 81 frames, 832 × 480 pixels, and 27 FPS.
 
-Other examples:
+| Example | Case ID | Content | Default lighting |
+|:---|:---:|:---|:---|
+| `beach` | 010461 | Beach portrait | Blue hour |
+| `garage` | 010539 | Parking garage portrait | Overcast |
+| `dog` | 010843 | Animal portrait | Blue hour |
+| `landscape` | 010444 | River scene | Overcast |
 
 ```bash
-python inference.py --source input.mp4 --template left_golden_hour --output ./result_left --save-gbuffer
-python inference.py --source input.mp4 --template overcast --output ./result_overcast --postprocess
+# List examples and their suggested templates
+python run_example.py --list
+
+# Text / preset control (source video only)
+python run_example.py --case beach --mode text --template blue_hour
+
+# Reference-guided control (source video + aligned relit first frame)
+python run_example.py --case beach --mode reference
+
+# Directional control + source-guided stabilization
+python run_example.py --case garage --mode text --template right_golden_hour --postprocess
 ```
 
-The text-to-light parser recognizes supported lighting vocabulary and recipes;
-it does not interpret arbitrary natural-language lighting descriptions.
-Use `--template` or `--recipe-json` for explicit lighting control.
-The preset values are in `configs/lighting_presets.json`. See
-`python inference.py --help` for all options.
+Each example automatically saves its GeAR-Buffer. Results are written to `outputs/<example>/...`. Use a fresh output directory with `--output` for repeat runs. See [examples/cases.json](examples/cases.json) for prompts, source provenance, and benchmark membership.
 
-### 3. Optional supplied geometry or paired reference
+### 4. Relight your own video
 
-To reproduce benchmark conditions, provide the aligned precomputed geometry:
+**Text-guided:** only the source video and a lighting instruction are needed.
 
 ```bash
-python inference.py --source input.mp4 --normal normal.png --depth depth.png --template blue_hour --frames 81 --output ./result_paired_geometry --save-gbuffer
+python inference.py \
+  --source input.mp4 \
+  --prompt "Relight the scene with cool blue-hour lighting. Preserve the original scene and motion." \
+  --output outputs/custom_blue_hour \
+  --save-gbuffer --postprocess
 ```
 
-Normal maps use DSINE camera XYZ encoding in RGB (uint8). Relative depth
-supports 16-bit PNG (near is high, scaled to [0,65535]) or the historical
-inferno-encoded depth representation. Directories of zero-based six-digit
-PNG filenames are supported. Set `--normal` and `--depth` together.
-The default automatically estimated DA2 depth is not identical to the original
-PPVD benchmark depth. Use the provided geometry for exact benchmark reproduction.
-
-### Reference-guided control (no user prompt required)
+**Reference-guided:** provide an aligned relit reference from the same scene; no user prompt is required.
 
 ```bash
-python inference.py --source input.mp4 --reference-image relit_first_frame.png --output ./result_reference --save-gbuffer
+python inference.py \
+  --source input.mp4 \
+  --reference-image relit_first_frame.png \
+  --output outputs/custom_reference \
+  --save-gbuffer --postprocess
 ```
 
-The reference must be an aligned relit frame of the same scene as the selected
-Source anchor, not an arbitrary reference image. RGB gain is obtained from the
-confidence-weighted, smoothed paired observation. Existing geometry-proxy
-lighting coefficients are fitted for ambient and five candidate light
-positions; the lowest penalized fitting error selects the recipe. An internal
-lighting caption describes relative color/exposure and confident point-light
-direction. This is a deterministic heuristic, not a learned captioner or a
-physical reconstruction of lights. EV defaults to zero in reference-only mode
-to avoid an unvalidated extra exposure adjustment; explicit `--ev` is supported.
+The reference must correspond to the selected Source anchor, not an arbitrary style image. Later reference or Target frames are not used. Without `--postprocess`, the output is the raw prediction. Use `--template` or `--recipe-json` for explicit lighting presets and parameters.
 
-The original reference-plus-prompt/template behavior is preserved. With
-`--reference-video`, only the selected reference frame is decoded.
-Source-only text control needs no reference or Target. No later target frames
-are used by the temporal adapter or post-processing.
+## Method
 
-## Implementation
+<div align="center">
+<img src="assets/figures/method.png" alt="GLOSS-Relight architecture: GeAR-Buffer generation, one-step relighting, and source-guided temporal stabilization" width="100%">
+</div>
 
-The repository separates our method from the frozen backbone and external
-model assets. Inference and installation remain the root-level entry points.
+1. **GeAR-Buffer:** estimate the first Source frame's normal and relative depth. Evaluate a geometry-based lighting recipe and construct a signed relative RGB gain and a scalar mixed diffuse response. The resulting buffer contains 3 normal + 1 depth + 3 RGB gain + 1 diffuse channels.
+2. **One-step Source-anchored relighting:** encode the Source video with the frozen Wan VAE. A motion-conditioned temporal adapter uses source latents and DIS flow to adapt the geometry-anchored condition. The DiT predicts the velocity once at the endpoint, followed by a latent update and VAE decoding.
+3. **Source-guided temporal stabilization (SS):** optionally refine the raw video with tracked RGB guidance, reliability-aware temporal fusion, and edge-consistent detail restoration. This uses Source motion and appearance cues rather than a Target video.
+
+The first-frame geometry suffices for the released inference pipeline; precomputed geometry for every video frame is not required. The independent EV conditioning path remains available.
+
+## Lighting Control
+
+The GeAR-Buffer can be controlled by atmospheric parameters or explicit light position while retaining the same source geometry.
+
+<div align="center">
+<img src="assets/figures/gear_atmosphere_direction.png" alt="Atmosphere and direction controls: fixed source geometry, RGB gain, mixed diffuse, and relit outputs" width="100%">
+</div>
+
+*Atmospheric and directional control. The RGB log-gain and mixed diffuse maps describe changes in illumination on the same geometry, not a segmentation mask or a directly generated reference image.*
+
+<div align="center">
+<img src="assets/figures/gear_directional_detail.png" alt="Directional lighting comparison on the garage scene for left, upper-left, top, upper-right, and right lighting" width="100%">
+</div>
+
+*Directional detail: contrast-enhanced RGB gain visualization, model diffuse condition, and actual relit results for five light positions. The contrast-enhanced visualization is for inspection, not the numerical tensor sent to the model.*
+
+Common presets include `golden_hour`, `blue_hour`, `overcast`, `moonlit_night`, and directional combinations such as `left_golden_hour`, `right_blue_hour`, and `up_blue_hour`. See [lighting_presets.json](configs/lighting_presets.json) for the fixed recipes. The text-to-light parser supports a defined lighting vocabulary, not arbitrary natural-language descriptions. Explicit structured recipes are useful for finer control.
+
+<details>
+<summary>Reference fitting, custom geometry, and advanced controls</summary>
+
+- Reference-only control computes confidence-weighted, smoothed paired RGB gain. It fits geometry-proxy ambient and point-light coefficients over five candidate light positions, selects the lowest penalized fitting error, and generates an internal lighting caption. This is a deterministic fitting procedure, not a learned captioner or physical light reconstruction.
+- Normal maps use DSINE camera XYZ encoding (RGB uint8). Relative depth accepts normalized 16-bit PNG (near is high) or the historical inferno-encoded depth representation; directories of zero-based six-digit PNG filenames are also supported.
+- The automatic Depth Anything V2 geometry is not identical to the original PPVD benchmark geometry. Use the corresponding precomputed geometry for exact benchmark reproduction.
+- Reference-guided EV defaults to zero unless supplied explicitly. `--reference-video` decodes only the selected reference frame.
+
+```bash
+python inference.py --source input.mp4 \
+  --normal normal.png --depth depth.png \
+  --template blue_hour --frames 81 \
+  --output outputs/precomputed_geometry --save-gbuffer
+
+python inference.py --help
+python run_example.py --help
+```
+
+</details>
+
+## Benchmarks
+
+**[GLOSS-Relight-Benchmark on Hugging Face](https://huggingface.co/datasets/Rachelle5018/GLOSS-Relight-Benchmark)**
+
+<div align="center">
+<img src="assets/figures/dataset.png" alt="Benchmark and dataset construction: content diversity, lighting variants, splits, and paired-video generation" width="100%">
+</div>
+
+The benchmark includes human videos, animals, and landscape/scene content. Its two evaluation protocols are complementary:
+
+| Benchmark | Size | Purpose |
+|:---|:---|:---|
+| Paired Relighting Benchmark | 300 source–target pairs | Reference-based relighting evaluation. |
+| Direction and Atmosphere Benchmark | 120 videos × 8 lighting configurations (960 cases) | Text-guided directional and atmospheric control without paired ground truth. |
+
+The dataset repository provides the benchmark resources and metadata; see its dataset card for the release structure, evaluation data, and terms. In the paired protocol, target-guided conditioning uses the first aligned reference frame only; later Target frames are reserved for comparison.
+
+## Outputs and Project Structure
+
+| Output | Description |
+|:---|:---|
+| `raw.mp4` | Raw one-step relighting prediction. |
+| `metadata.json` | Input, lighting configuration, and run metadata. |
+| `geometry/` | Automatically estimated Source anchor geometry and provenance. |
+| `gbuffer.npz`, `dynamic_gbuffer.npz` | Numeric buffer tensors and accompanying previews, with `--save-gbuffer`. |
+| `rgb_guided.mp4`, `temporal_rgb.mp4` | Intermediate optional guided refinement outputs. |
+| `temporal_rgb_ss_high.mp4`, `temporal_rgb_ss.mp4` | SS outputs at high and inference resolution, with `--postprocess`. |
 
 ```text
 GLOSS-Relight/
-├── inference.py
-├── setup_assets.py
-├── README.md
-├── requirements.txt
-├── models/
-│   ├── model.py
-│   ├── adapter.py
-│   └── wan/                 # frozen Wan DiT, VAE, text and scheduler
-├── gear/
-│   ├── geometry.py          # automatic first-anchor geometry
-│   ├── lighting.py          # GeAR-Buffer and lighting recipes
-│   ├── motion.py            # Source DIS correspondences
-│   └── reference_control.py # reference-only lighting selection
-├── postprocessing/
-│   ├── stabilization.py     # Temporal RGB + SS
-│   └── raft_flow.py
-├── configs/
-│   ├── model.json
-│   └── lighting_presets.json
-├── utils/
-│   └── video_io.py
-├── scripts/
-│   └── setup_geometry_assets.py
-├── tests/
-│   ├── verify_equivalence.py
-│   └── validation.json
+├── inference.py             # Inference on a custom video
+├── run_example.py           # Reproducible bundled examples
+├── setup_assets.py          # Download and verify model assets
+├── configs/                 # Model and lighting recipes
+├── examples/
+│   ├── cases.json
+│   └── cases/               # Source clips and aligned references
+├── models/                  # GLOSS adapter and Wan backbone
+├── gear/                    # Geometry, lighting, motion, reference fitting
+├── postprocessing/          # Source-guided temporal stabilization
+├── utils/                   # Video I/O
+├── assets/                  # Figures and interactive demo
+├── scripts/                 # Geometry setup helpers
+├── tests/                   # Validation and example runner tests
 └── licenses/
-    ├── BASE_MODEL_LICENSE.txt
-    └── THIRD_PARTY_NOTICES.md
 ```
 
-Large pretrained assets are stored separately (by default in the ignored
-`model_assets/` directory); they are not part of the source tree.
-To install just the geometry assets, use
-`python -m scripts.setup_geometry_assets` from the repository root.
+## Validation and Notes
 
+The release was checked on an actual 81-frame Source-only example using automatic first-frame geometry on an H100. The flat and reorganized inference implementations produced identical numeric G-buffer tensors and raw video hashes for that case; see [validation.json](tests/validation.json) and [structure_validation.json](tests/structure_validation.json). This is a single-case equivalence check, not a claim of benchmark equivalence with regenerated geometry.
 
-The first-frame buffer combines normal XYZ, relative depth, signed RGB
-log gain and mixed diffuse. Source latents and Source DIS flow condition the
-temporal adapter. The DiT executes one velocity prediction at timestep
-1000 with zero endpoint noise, followed by the frozen VAE decoder.
-The independent EV conditioning path is retained.
+```bash
+python -m unittest tests.test_examples
+```
 
-Inference produces `raw.mp4` and `metadata.json`. With automatic geometry,
-`geometry/` contains the actual normal/depth, the selected Source anchor,
-and model provenance and timing. With `--save-gbuffer`, the output includes
-`gbuffer.npz`, `dynamic_gbuffer.npz` and previews. Optional post-processing
-produces `rgb_guided.mp4`, `temporal_rgb.mp4`, `temporal_rgb_ss_high.mp4` and
-`temporal_rgb_ss.mp4`; the final SS video returns to inference resolution.
-
-## Validation
-
-See `tests/validation.json` and `tests/structure_validation.json` for the actual 81-frame Source-only validation (no
-precomputed geometry or target frame), and the previous flat-release numerical
-equivalence checks. This is a single-case smoke test, not a claim of benchmark
-equivalence with regenerated geometry.
-
-## Third-party notices
-
-See `licenses/THIRD_PARTY_NOTICES.md` and `licenses/BASE_MODEL_LICENSE.txt`.
+For third-party dependencies and model terms, see [Third-Party Notices](licenses/THIRD_PARTY_NOTICES.md) and [Base Model License](licenses/BASE_MODEL_LICENSE.txt). Example media provenance and usage notes are available in [MEDIA_NOTICE.md](examples/MEDIA_NOTICE.md).

@@ -1,0 +1,168 @@
+{
+  "left_golden_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.11768207245178089,
+        -0.2676820724517809,
+        -0.4776820724517809
+      ],
+      "position": [
+        -1.1,
+        0.0,
+        0.1
+      ],
+      "target_point_rgb": [
+        2.4000000000000004,
+        1.32,
+        0.528
+      ]
+    },
+    "prompt": "Relight the scene with warm golden-hour lighting from the left, with soft shadows and unchanged exposure. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "left_blue_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.8076820724517809,
+        -0.6876820724517809,
+        -0.44768207245178093
+      ],
+      "position": [
+        -1.1,
+        0.0,
+        0.1
+      ],
+      "target_point_rgb": [
+        0.7192967168552755,
+        1.5824527770816064,
+        2.877186867421102
+      ]
+    },
+    "prompt": "Relight the scene with cool blue-hour lighting from the left, with soft shadows and reduced exposure by 0.7 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "right_golden_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.11768207245178089,
+        -0.2676820724517809,
+        -0.4776820724517809
+      ],
+      "position": [
+        1.1,
+        0.0,
+        0.1
+      ],
+      "target_point_rgb": [
+        2.4000000000000004,
+        1.32,
+        0.528
+      ]
+    },
+    "prompt": "Relight the scene with warm golden-hour lighting from the right, with soft shadows and unchanged exposure. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "right_blue_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.8076820724517809,
+        -0.6876820724517809,
+        -0.44768207245178093
+      ],
+      "position": [
+        1.1,
+        0.0,
+        0.1
+      ],
+      "target_point_rgb": [
+        0.7192967168552755,
+        1.5824527770816064,
+        2.877186867421102
+      ]
+    },
+    "prompt": "Relight the scene with cool blue-hour lighting from the right, with soft shadows and reduced exposure by 0.7 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "up_golden_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.11768207245178089,
+        -0.2676820724517809,
+        -0.4776820724517809
+      ],
+      "position": [
+        0.0,
+        -1.1,
+        0.1
+      ],
+      "target_point_rgb": [
+        2.4000000000000004,
+        1.32,
+        0.528
+      ]
+    },
+    "prompt": "Relight the scene with warm golden-hour lighting from above, with hard shadows and increased exposure by 0.3 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "up_blue_hour": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -0.8076820724517809,
+        -0.6876820724517809,
+        -0.44768207245178093
+      ],
+      "position": [
+        0.0,
+        -1.1,
+        0.1
+      ],
+      "target_point_rgb": [
+        0.7192967168552755,
+        1.5824527770816064,
+        2.877186867421102
+      ]
+    },
+    "prompt": "Relight the scene with cool blue-hour lighting from above, with soft shadows and reduced exposure by 0.7 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "overcast": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        0.14,
+        0.16,
+        0.18
+      ],
+      "near_log": [
+        0.08,
+        0.08,
+        0.08
+      ]
+    },
+    "prompt": "Relight the scene with neutral diffuse overcast lighting, with very soft shadows and reduced exposure by 0.2 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  },
+  "moonlit_night": {
+    "ev": 0,
+    "recipe": {
+      "global_log": [
+        -1.65,
+        -1.43,
+        -1.12
+      ],
+      "near_log": [
+        0.16,
+        0.15,
+        0.12
+      ]
+    },
+    "prompt": "Relight the scene with cool moonlight from above, with soft shadows and reduced exposure by 1.5 EV. Preserve the original scene and motion.",
+    "origin": "fixed historical DAVIS recipe and EV; standardized text"
+  }
+}

@@ -1,0 +1,20 @@
+# Tested on Python 3.11.16; install torch 2.6.0 and torchvision 0.21.0 for your CUDA first.
+transformers==5.9.0
+peft==0.19.1
+accelerate==1.4.0
+safetensors==0.8.0
+numpy==2.4.6
+scipy==1.17.1
+opencv-python-headless==4.13.0.92
+Pillow==12.3.0
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+einops==0.8.1
+sentencepiece==0.2.1
+protobuf==6.33.6
+huggingface_hub==1.16.1
+matplotlib==3.11.0
+tqdm==4.70.1
+ftfy==6.3.1
+regex
+packaging==26.3

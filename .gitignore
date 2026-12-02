@@ -1,0 +1,89 @@
+__pycache__/
+*.py[cod]
+.venv/
+model_assets/
+model.safetensors
+*.pth
+*.pt
+*.safetensors
+*.mp4
+*.npz
+results/
+outputs/
+cache/
+result/
+*.log
+.env
+.hf_token
+# ==============================
+# Python Cache
+# ==============================
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# ==============================
+# Virtual Environment
+# ==============================
+.venv/
+venv/
+env/
+
+# ==============================
+# Model Weights
+# ==============================
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+checkpoints/
+pretrained_models/
+
+# ==============================
+# Training Datasets
+# ==============================
+/data/
+/datasets/
+/training_data/
+
+# ==============================
+# Experiment Outputs
+# ==============================
+/outputs/
+/results/
+/logs/
+/wandb/
+/runs/
+/tensorboard/
+*.log
+
+# ==============================
+# Credentials and Private Config
+# ==============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.yaml
+credentials.json
+
+# ==============================
+# IDE and System Files
+# ==============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.bak
+*.swp
+.cache/

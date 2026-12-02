@@ -1,0 +1,129 @@
+{
+  "verified_checkpoint": {
+    "sha256": "a9c920bf9a030ccb90686c507c47c11194267e021d7cf95f1f839155981d1e6c",
+    "bytes": 706080628,
+    "tensor_count": 649,
+    "step": 10000
+  },
+  "automatic_geometry_source_only": {
+    "case_id": "010461",
+    "gpu": "NVIDIA H100",
+    "geometry": {
+      "mode": "pretrained_source_first_frame",
+      "source_frame_index": 0,
+      "aligned_resolution": [
+        480,
+        832
+      ],
+      "estimator_resolution": [
+        480,
+        832
+      ],
+      "input_sha256": "5c0de4bde8db80be1e083b476e05b375071b839bfb0a1a499411a40b5bb46ad9",
+      "target_used": false,
+      "normal_model": "DSINE (authors' linked Torch Hub integration)",
+      "depth_model": "Depth Anything V2 Small relative",
+      "normal_encoding": "DSINE RGB uint8",
+      "depth_encoding": "uint16, near-is-high, first-frame min-max normalized",
+      "normal_seconds": 6.58,
+      "normal_checkpoint_sha256": "629472c66ea9ec83bab6ba7c957ad7d983bb9c91063a54ad74ff5b8229cbf22f",
+      "normal_sha256": "b1379f5cd34f2dbd255c2f1ba6585f6fbbcaf417afa5baacf2b727d7ce5354ec",
+      "normal_code_revision": "a6b7d253d515f57404002da58f0c61e90d0387a3",
+      "depth_seconds": 4.666,
+      "depth_checkpoint_sha256": "715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378",
+      "depth_sha256": "667ca3e2afe54fb96e614be0b39a1534ee6076584270f130b9fac790cd6bccd9",
+      "depth_code_revision": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "total_seconds": 11.582
+    },
+    "video": {
+      "width": 832,
+      "height": 480,
+      "avg_frame_rate": "27/1",
+      "nb_frames": "81"
+    },
+    "video_decodable": true,
+    "buffers": {
+      "gbuffer.npz": {
+        "shape": [
+          8,
+          60,
+          104
+        ],
+        "finite": true
+      },
+      "dynamic_gbuffer.npz": {
+        "shape": [
+          21,
+          8,
+          60,
+          104
+        ],
+        "finite": true
+      }
+    },
+    "raw_sha256": "e9447b2064cf9069d3e75cf9ec2c41912c03d2d0e8fa87889778e251854cc37c",
+    "target_used": false
+  },
+  "previous_flat_equivalence": {
+    "case_id": "010461",
+    "frames": 81,
+    "resolution": [
+      480,
+      832
+    ],
+    "legacy_runtime_imports": 0,
+    "checkpoint_tensors": 649,
+    "checkpoint_sha256": "a9c920bf9a030ccb90686c507c47c11194267e021d7cf95f1f839155981d1e6c",
+    "source_only": {
+      "gbuffer.npz": {
+        "max_abs_diff": 0.0,
+        "equal": true
+      },
+      "dynamic_gbuffer.npz": {
+        "max_abs_diff": 0.0,
+        "equal": true
+      },
+      "raw.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "03485d3cc9e889fab705b962ccc470e8cc4b08b7c9c0f7ac3ecec0aaddbb01b6",
+        "new_sha256": "03485d3cc9e889fab705b962ccc470e8cc4b08b7c9c0f7ac3ecec0aaddbb01b6"
+      }
+    },
+    "reference_guided": {
+      "gbuffer.npz": {
+        "max_abs_diff": 0.0,
+        "equal": true
+      },
+      "dynamic_gbuffer.npz": {
+        "max_abs_diff": 0.0,
+        "equal": true
+      },
+      "raw.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "27d1da3f7d0d539bc857cd7e101da6accf4b29bab33ffc4264ced4658cb050c4",
+        "new_sha256": "27d1da3f7d0d539bc857cd7e101da6accf4b29bab33ffc4264ced4658cb050c4"
+      },
+      "rgb_guided.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "0e2de6421152f52ae3550404af6f5e54e627d28133dc13a433a34c5b54f29a49",
+        "new_sha256": "0e2de6421152f52ae3550404af6f5e54e627d28133dc13a433a34c5b54f29a49"
+      },
+      "temporal_rgb.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "7b6a30848f4b4364938fe3cd4be3a42b822da847f00a2bc6e9560b2fb16bc5a7",
+        "new_sha256": "7b6a30848f4b4364938fe3cd4be3a42b822da847f00a2bc6e9560b2fb16bc5a7"
+      },
+      "temporal_rgb_ss_high.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "75c097a69f8f5f658063229b7230ac628a670dc4827ccf08199f2d8756a8443a",
+        "new_sha256": "75c097a69f8f5f658063229b7230ac628a670dc4827ccf08199f2d8756a8443a"
+      },
+      "temporal_rgb_ss.mp4": {
+        "sha256_equal": true,
+        "old_sha256": "545c51b2d44239a26dfb97c2cebe512981c0b2f8f7b05babb70039b7fd0bd81d",
+        "new_sha256": "545c51b2d44239a26dfb97c2cebe512981c0b2f8f7b05babb70039b7fd0bd81d"
+      }
+    },
+    "reference_final_anchor_max_abs_diff": 0.0
+  }
+}

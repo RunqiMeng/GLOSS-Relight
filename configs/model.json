@@ -1,0 +1,100 @@
+{
+  "base_model": "Wan-AI/Wan2.1-T2V-1.3B",
+  "base_files": {
+    "diffusion_pytorch_model.safetensors": {
+      "size": 5676070424,
+      "sha256": "96b6b242ca1c2f24e9d02cd6596066fab6d310e2d7538f33ae267cb18d957e8f"
+    },
+    "models_t5_umt5-xxl-enc-bf16.pth": {
+      "size": 11361920418,
+      "sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d"
+    },
+    "Wan2.1_VAE.pth": {
+      "size": 507609880,
+      "sha256": "38071ab59bd94681c686fa51d75a1968f64e470262043be31f7a094e442fd981"
+    },
+    "config.json": {
+      "size": 249,
+      "sha256": "ab37994c43740513f94b3ba6233a784035a67b43c8cde83c8f31aa90468c67ce"
+    },
+    "google/umt5-xxl/special_tokens_map.json": {
+      "size": 6623,
+      "sha256": "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d"
+    },
+    "google/umt5-xxl/spiece.model": {
+      "size": 4548313,
+      "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458"
+    },
+    "google/umt5-xxl/tokenizer.json": {
+      "size": 16837417,
+      "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b"
+    },
+    "google/umt5-xxl/tokenizer_config.json": {
+      "size": 61728,
+      "sha256": "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05"
+    }
+  },
+  "protocol": "v20_motion_observed_gbuffer8_v2",
+  "step": 10000,
+  "parameter_count": 176499823,
+  "tensor_count": 649,
+  "weight_dtype": "float32",
+  "lora_rank": 128,
+  "lora_target_modules": [
+    "q",
+    "k",
+    "v",
+    "o",
+    "ffn.0",
+    "ffn.2"
+  ],
+  "channels": [
+    "normal_x",
+    "normal_y",
+    "normal_z",
+    "relative_depth",
+    "log_gain_r",
+    "log_gain_g",
+    "log_gain_b",
+    "target_diffuse"
+  ],
+  "inference": {
+    "timestep": 1000,
+    "noise_strength": 0,
+    "blend": 1,
+    "max_frames": 81,
+    "height": 480,
+    "width": 832
+  },
+  "model_config": {
+    "initialization": "wan_pretrained_only",
+    "seed": 20261026,
+    "max_steps": 10000,
+    "height": 480,
+    "width": 832,
+    "stages": [
+      [
+        0,
+        17
+      ],
+      [
+        300,
+        49
+      ],
+      [
+        1000,
+        81
+      ]
+    ],
+    "buffer_weight": 0.5,
+    "blend_start": 2000,
+    "blend_full": 3000,
+    "condition_flow": "wan_endpoint_dis_fb_v1",
+    "condition_renderer": "source_geometry_torch_renderer_v1",
+    "rgb_observation": "paired_linear_log_gain_v2_sigma2p5_fixed4",
+    "rgb_residual_scale": 2.0
+  },
+  "checkpoint_sha256": "b7928aba35fbbaf72823938d6aeb1a021de936013cf62e5b12cb417381ac2618",
+  "weights_sha256": "a9c920bf9a030ccb90686c507c47c11194267e021d7cf95f1f839155981d1e6c",
+  "optimizer_included": false
+}

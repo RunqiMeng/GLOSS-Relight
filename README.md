@@ -4,9 +4,10 @@
 
 **Geometry-anchored, single-step video relighting with controllable lighting and temporal stabilization**
 
-[![Model weights](https://img.shields.io/badge/Hugging%20Face-Model-FFD21E?logo=huggingface)](https://huggingface.co/Rachelle5018/GLOSS-Relight)
-[![Benchmark](https://img.shields.io/badge/Hugging%20Face-Benchmark-FFD21E?logo=huggingface)](https://huggingface.co/datasets/Rachelle5018/GLOSS-Relight-Benchmark)
-[![Demo](https://img.shields.io/badge/Video-Interactive%20Demo-8250DF)](assets/demo/interactive_demo.mp4)
+[![Paper](https://img.shields.io/badge/Paper-arXiv-B31B1B?logo=arxiv)](https://arxiv.org/abs/2612.03474)
+[![Homepage](https://img.shields.io/badge/Homepage-Project%20Page-2563EB?logo=github)](https://runqimeng.github.io/GLOSS-Relight-HomePage/)
+[![Dataset](https://img.shields.io/badge/Dataset-Hugging%20Face-FFD21E?logo=huggingface)](https://huggingface.co/datasets/Rachelle5018/GLOSS-Relight-Benchmark)
+[![Weights](https://img.shields.io/badge/Weights-Hugging%20Face-FFD21E?logo=huggingface)](https://huggingface.co/Rachelle5018/GLOSS-Relight)
 
 [**Demo**](#interactive-demo) · [**Quick Start**](#quick-start) · [**Method**](#method) · [**Lighting Control**](#lighting-control) · [**Benchmarks**](#benchmarks)
 
